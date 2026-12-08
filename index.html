@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教育訓練給付金 × リスキリング補助 横断比較チェッカー</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>教育訓練給付金 × リスキリング補助 横断比較チェッカー</h1>
+<p class="disc">すべての自動計算値は<span class="badge est">参考目安</span>です。手動上書き欄あり。</p>
+<form onsubmit="return false">
+<label>雇用状態<select id="employmentStatus"><option value="employed">在職</option><option value="unemployed_within_1y">離職1年以内</option><option value="unemployed_over_1y">離職1年超</option><option value="no_insurance">雇用保険なし</option></select></label>
+<label>雇用保険加入期間(年)<input id="insuredYears" type="number" min="0" step="0.5" value="3"></label>
+<label>過去の利用歴<select id="pastUsage"><option value="none">初回</option><option value="used_over_3y">利用あり(3年超前)</option><option value="used_within_3y">利用あり(3年以内)</option></select></label>
+<label>講座費用(税込・円)<input id="tuition" type="number" min="0" value="550000"></label>
+<div class="presets"><button type="button" class="preset" data-v="100000">10万</button><button type="button" class="preset" data-v="300000">30万</button><button type="button" class="preset" data-v="550000">55万</button><button type="button" class="preset" data-v="800000">80万</button></div>
+<label>受講期間<select id="years"><option value="1">1年</option><option value="2">2年</option><option value="3">3年</option></select></label>
+<label>受講開始日<input id="startDate" type="date"></label>
+<label>修了予定日<input id="endDate" type="date"></label>
+<label><input id="goalCertAndJob" type="checkbox"> 資格取得＋就職(等)を達成予定</label>
+<label><input id="goalWageUp5" type="checkbox"> 賃金5%以上上昇を達成予定</label>
+<label><input id="goalCareerChange" type="checkbox"> 転職を予定(リスキリング補助)</label>
+<label><input id="under45Day" type="checkbox"> 45歳未満・昼間受講</label>
+<label>税別金額の手動上書き(円・任意)<input id="taxExcludedOverride" type="number" min="0"></label>
+<label>リスキリング支払方式<select id="reskillingPayment"><option value="reimburse">後払い(償還)</option><option value="upfront_discount">事前割引</option></select></label>
+<fieldset><legend>制度フィルタ</legend>
+<label><input id="f_general" type="checkbox" checked> 一般</label><label><input id="f_specific" type="checkbox" checked> 特定一般</label>
+<label><input id="f_professional" type="checkbox" checked> 専門実践</label><label><input id="f_reskilling" type="checkbox" checked> リスキリング</label></fieldset>
+</form>
+<section id="result"></section>
+</main><script src="app.js"></script></body></html>
